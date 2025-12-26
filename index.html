@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi otaku preciosa ♡</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Arial', sans-serif;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .card {
+        background: white;
+        width: 100%;
+        max-width: 360px;
+        padding: 28px 22px;
+        border-radius: 22px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 8px;
+        font-size: 22px;
+    }
+
+    p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    button {
+        background: #ff4d6d;
+        border: none;
+        color: white;
+        padding: 14px 26px;
+        border-radius: 28px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 18px;
+    }
+
+    button:hover {
+        background: #e63b5f;
+    }
+
+    .lyrics {
+        margin-top: 22px;
+        min-height: 70px;
+        font-size: 17px;
+        color: #444;
+        line-height: 1.4;
+        transition: opacity 0.5s;
+    }
+
+    /* Ajustes extra para pantallas muy pequeñas */
+    @media (max-width: 360px) {
+        h1 {
+            font-size: 20px;
+        }
+
+        .lyrics {
+            font-size: 16px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>te quiero tanto</h1>  
+    <p>para mi otaku preciosa ♡</p>
+
+    <button onclick="playSong()">▶</button>
+
+    <div class="lyrics" id="lyrics"></div>
+</div>
+
+<audio id="song">
+    <source src="KCTQT.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+const startTime = 197;
+const endTime   = 250;
+
+const lyrics = [
+    { time: 195, text: "♪" },
+    { time: 200, text: "Te vi a los ojos bien" },
+    { time: 207, text: "Sentí cariño fiel" },
+    { time: 215, text: "Si me rompiera aquí" },
+    { time: 222, text: "Esperaría por ti" },
+    { time: 229, text: "♪" }
+];
+
+const audio = document.getElementById("song");
+const lyricsDiv = document.getElementById("lyrics");
+
+function playSong() {
+    audio.currentTime = startTime;
+    audio.play();
+}
+
+audio.ontimeupdate = () => {
+    const currentTime = audio.currentTime;
+
+    if (currentTime >= endTime) {
+        audio.pause();
+        audio.currentTime = startTime;
+    }
+
+    for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (currentTime >= lyrics[i].time) {
+            lyricsDiv.textContent = lyrics[i].text;
+            break;
+        }
+    }
+};
+</script>
+
+</body>
+</html>
